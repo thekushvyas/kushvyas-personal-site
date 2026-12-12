@@ -12,7 +12,7 @@ export default function ProjectsPage() {
     >
       <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
         {PROJECTS.map((p, i) => {
-          const featured = i === 0;
+          const featured = i < 2;
           const Tag = p.href && !p.demo ? "a" : "div";
           return (
             <li key={p.title} data-item className={featured ? "md:col-span-2" : ""}>

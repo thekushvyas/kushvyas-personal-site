@@ -6,7 +6,7 @@ export const PROFILE = {
   name: "Kush Vyas",
   headline: "MSBA Candidate @ Boston University",
   subhead:
-    "Research-driven business analyst · SQL · Python · Power BI · Finance & supply chain",
+    "Marketing, data & business analyst · SQL (BigQuery) · Python · Power BI · Tableau · Experimentation",
   location: "Boston, MA",
   about:
     "Curious mind, strategic thinker, data translator. I’m pursuing my M.S. in Business Analytics at Boston University’s Questrom School of Business, where I work at the intersection of data and decision-making. With experience in CRM strategy, market research, and published work in consumer analytics, I help uncover the patterns that drive smarter business moves — whether that means building dashboards or framing insights for stakeholders. I care about impact, not just output.",
@@ -20,8 +20,12 @@ export const PROFILE = {
 export const SKILLS = [
   "Python",
   "SQL",
+  "BigQuery",
   "Power BI",
   "Tableau",
+  "A/B & Incrementality Testing",
+  "Multi-Touch Attribution",
+  "Process Analysis",
   "Machine Learning",
   "Excel",
   "Web Scraping",
@@ -37,8 +41,12 @@ export const EXPERIENCE: {
   {
     role: "Marketing and Data Management Intern",
     org: "Global Futures Group · New York, NY",
-    period: "Sep 2026 — Present",
-    bullets: [],
+    period: "Sep 2026 — Dec 2026",
+    bullets: [
+      "Merged and validated five lead lists into one de-duplicated 1,000+ account database in HubSpot, segmented by buyer group for targeting.",
+      "Sized a ~$384K/yr opportunity for a new data product and wrote its phased 12-month rollout plan.",
+      "Defined and reported KPIs (reach, engagement, conversion) for a 12-post LinkedIn campaign and recommended next steps to leadership.",
+    ],
   },
   {
     role: "Admissions Ambassador",
@@ -166,12 +174,48 @@ export const PROJECTS: {
   tags: string[];
 }[] = [
   {
+    title: "Data-Driven Attribution & Customer Value — Google Merchandise Store",
+    blurb:
+      "Rebuilt 714K real customer journeys from Google's Analytics 360 export in BigQuery and credited 10,022 purchases ($1.13M) with Markov-chain and Shapley models: last click misallocates ~$50K and 293 sales, half of revenue comes from multi-session journeys (5.7% vs 0.77% conversion), and Social brings 41% of new users but 0.2% of their 180-day value while Referral and Display users are worth ~$10 each.",
+    href: "https://github.com/thekushvyas/marketing-attribution-channel-ltv",
+    tags: ["BigQuery SQL", "Markov · Shapley", "Customer LTV"],
+  },
+  {
+    title: "Service-Request Process & SLA Analysis — 2.4M Real NYC 311 Cases",
+    blurb:
+      "Process and SLA analysis of every 2019 NYC 311 request in BigQuery: 50% ended without a fix and 28.5% had no usable outcome code; slower responses halve the chance of action (30% → 15%); an intake SLA-risk model reaches AUC 0.82 (vs 0.71); and four intake fixes avoid 96K–159K cases a year — with as-is / to-be process maps, requirements and KPI targets.",
+    href: "https://github.com/thekushvyas/service-request-process-sla-analysis",
+    demo: "https://thekushvyas.github.io/service-request-process-sla-analysis/dashboard.html",
+    tags: ["BigQuery SQL", "Process Analysis", "Python · ML"],
+  },
+  {
     title: "Commerce Intelligence Platform — Marketplace Analytics, End to End",
     blurb:
       "A full analytics stack on 99K Olist marketplace orders and 8K seller leads: a dbt + DuckDB star schema with 59 tests, cohort / RFM / CLV analysis, a delivery→review driver model (8+ days late = 19× the odds of a 1–2 star review), a checkout-time late-delivery risk model (AUC ≈ 0.74), seller-acquisition funnel economics, a forecast backtest and sized A/B tests — exported for Tableau and Power BI, with a live interactive dashboard.",
     href: "https://github.com/thekushvyas/commerce-intelligence-platform",
     demo: "https://thekushvyas.github.io/commerce-intelligence-platform/",
     tags: ["dbt · DuckDB · SQL", "Python · ML", "Tableau · Power BI"],
+  },
+  {
+    title: "Website Conversion Funnel & Customer Journey — GA4",
+    blurb:
+      "Funnel and journey analysis of 356K sessions in Google's GA4 sample e-commerce data (BigQuery): an 80% drop-off from product view to cart, paid search converting 42% below referral, a +$37.7K/quarter sizing for a +10% view-to-cart fix and an A/B test plan (11.8K sessions per arm, 7.5% MDE).",
+    href: "https://github.com/thekushvyas/ga4-website-funnel-customer-journey",
+    tags: ["BigQuery SQL", "GA4", "A/B Test Design"],
+  },
+  {
+    title: "Geo Incrementality Test — Synthetic Control",
+    blurb:
+      "Designed and read a 3-market geo holdout for paid social with synthetic control and placebo tests: +8.2% incremental conversions (95% CI 7.3%–9.1%) and an iROAS of 4.9, on simulated market data.",
+    href: "https://github.com/thekushvyas/geo-incrementality-test",
+    tags: ["Python", "Causal Inference", "Marketing Measurement"],
+  },
+  {
+    title: "Publisher Monetization Model — 19.1M Ad Impressions",
+    blurb:
+      "Fixed-effects model on real programmatic auction data across 130 ad units: +10 pp viewability lifts eCPM 14.5%, sizing a +9.5% revenue upside from fixing low-viewability placements.",
+    href: "https://github.com/thekushvyas/publisher-monetization-model",
+    tags: ["Python · statsmodels", "Ad Tech", "Revenue"],
   },
   {
     title: "Marketing Mix Modeling — Where Should the Next Ad Dollar Go?",
@@ -312,7 +356,7 @@ export const EDUCATION: {
     degree: "M.S. in Business Analytics",
     school: "Boston University, Questrom School of Business",
     detail: "Boston, MA · GPA 3.50",
-    period: "Expected May 2027",
+    period: "Expected Jan 2027",
   },
   {
     degree: "B.B.A. in Business Analytics",
