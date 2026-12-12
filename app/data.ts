@@ -9,9 +9,9 @@ export const PROFILE = {
     "Marketing, data & business analyst · SQL (BigQuery) · Python · Power BI · Tableau · Experimentation",
   location: "Boston, MA",
   about:
-    "Curious mind, strategic thinker, data translator. I’m pursuing my M.S. in Business Analytics at Boston University’s Questrom School of Business, where I work at the intersection of data and decision-making. With experience in CRM strategy, market research, and published work in consumer analytics, I help uncover the patterns that drive smarter business moves — whether that means building dashboards or framing insights for stakeholders. I care about impact, not just output.",
+    "Curious mind, strategic thinker, data translator. I’m pursuing my M.S. in Business Analytics at Boston University’s Questrom School of Business, where I work at the intersection of data and decision-making. With experience in CRM strategy, market research, and published work in consumer analytics, I help uncover the patterns that drive smarter business moves — whether that means building dashboards or framing insights for stakeholders. Outside class, I built QuestDropp (questdropp.com), a live car-buying advisor that brings my lifelong love of cars together with the analytics I use every day. I care about impact, not just output.",
   email: "kushvyas@bu.edu",
-  github: "https://github.com/kushvyas-111",
+  github: "https://github.com/thekushvyas",
   linkedin: "https://www.linkedin.com/in/thekushvyas",
   // Place your photo at: public/profile.png  (or change the path below)
   photo: "/profile.png",
@@ -171,6 +171,7 @@ export const PROJECTS: {
   blurb: string;
   href?: string;
   demo?: string;
+  live?: string;
   tags: string[];
 }[] = [
   {
@@ -187,6 +188,13 @@ export const PROJECTS: {
     href: "https://github.com/thekushvyas/service-request-process-sla-analysis",
     demo: "https://thekushvyas.github.io/service-request-process-sla-analysis/dashboard.html",
     tags: ["BigQuery SQL", "Process Analysis", "Python · ML"],
+  },
+  {
+    title: "QuestDropp — A Live Car-Buying Advisor for 187 Cars",
+    blurb:
+      "A live website I designed and built end to end, out of a lifelong love of cars: a chat guide that turns \"two kids, I make 70k\" into a top-3 shortlist with fair prices and payments; a one-line Buy / Catch / Skip verdict on 187 cars from 28 brands; reliability calibrated against Consumer Reports' December 2026 survey; out-the-door and true-monthly-cost math against your income; a dealer-quote junk-fee checker; and a market analytics page with OLS regression on resale value, a Pareto value frontier and 5-year cost of ownership by segment.",
+    live: "https://www.questdropp.com",
+    tags: ["Product Analytics", "Regression · Pareto", "JavaScript · Vercel"],
   },
   {
     title: "Commerce Intelligence Platform — Marketplace Analytics, End to End",
@@ -284,35 +292,35 @@ export const PROJECTS: {
     title: "Global Semiconductor Supply Chains — Trade Flows, Risks & Resilience",
     blurb:
       "Mapped global trade flows, regional dependencies, and supply-chain vulnerabilities across economies, identifying key chokepoints and market–finance linkages shaping resilience.",
-    href: "https://github.com/kushvyas-111/Global-Semiconductor-Supply-Chains---Trade-Flows-Risks-and-Resilience",
+    href: "https://github.com/thekushvyas/Global-Semiconductor-Supply-Chains---Trade-Flows-Risks-and-Resilience",
     tags: ["Python", "Jupyter", "Supply Chain"],
   },
   {
     title: "Beyond the Pitch — Quantifying Success in Modern Football",
     blurb:
       "Uncovers the key drivers of football club success by analyzing how financial power, squad structure, and on-field discipline shape season-level performance, integrating multiple global datasets.",
-    href: "https://github.com/kushvyas-111/Beyond-the-Pitch---Quantifying-Success-in-Modern-Football",
+    href: "https://github.com/thekushvyas/Beyond-the-Pitch---Quantifying-Success-in-Modern-Football",
     tags: ["Python", "Jupyter", "Sports Analytics"],
   },
   {
     title: "Adaptive Trilemma Valuation Model (ATVM)",
     blurb:
       "A valuation model exploring trade-offs across growth, risk, and return, with scenario analysis to support investment decisions.",
-    href: "https://github.com/kushvyas-111/Adaptive-Trilemma-Valuation-Model-ATVM-",
+    href: "https://github.com/thekushvyas/Adaptive-Trilemma-Valuation-Model-ATVM-",
     tags: ["Python", "Jupyter", "Finance"],
   },
   {
     title: "Boston Airbnb Analysis",
     blurb:
       "Exploratory analysis of Boston Airbnb listings — pricing patterns, neighborhood premiums, and host behavior.",
-    href: "https://github.com/kushvyas-111/Boston_Airbnb_Analyis",
+    href: "https://github.com/thekushvyas/Boston_Airbnb_Analyis",
     tags: ["Python", "Jupyter", "EDA"],
   },
   {
     title: "Number Guessing Game",
     blurb:
       "A small React app that challenges the user to guess a number — a quick interactive build.",
-    href: "https://github.com/kushvyas-111/Number-Guessing-Game",
+    href: "https://github.com/thekushvyas/Number-Guessing-Game",
     tags: ["React", "JavaScript"],
   },
 ];

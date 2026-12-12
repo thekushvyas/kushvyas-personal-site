@@ -8,11 +8,11 @@ export default function ProjectsPage() {
     <Section
       label="Projects"
       title="Built to answer real questions"
-      intro="Marketing, supply chains, sports, valuation and cities — explored with Python, data, and a lot of curiosity."
+      intro="Marketing, car buying, supply chains, sports, valuation and cities — explored with SQL, Python, data, and a lot of curiosity."
     >
       <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
         {PROJECTS.map((p, i) => {
-          const featured = i < 2;
+          const featured = i < 3;
           const Tag = p.href && !p.demo ? "a" : "div";
           return (
             <li key={p.title} data-item className={featured ? "md:col-span-2" : ""}>
@@ -40,6 +40,11 @@ export default function ProjectsPage() {
                 >
                   {p.blurb}
                 </p>
+                {p.live && (
+                  <a href={p.live} target="_blank" rel="noreferrer" className="mt-6 text-[17px] text-apple hover:underline">
+                    Visit the live site ›
+                  </a>
+                )}
                 {p.href && !p.demo && (
                   <span className="mt-6 text-[17px] text-apple group-hover:underline">
                     View on GitHub ›
