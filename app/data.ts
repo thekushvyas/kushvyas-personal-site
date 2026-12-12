@@ -197,33 +197,33 @@ export const PROJECTS: {
     tags: ["Product Analytics", "Regression · Pareto", "JavaScript · Vercel"],
   },
   {
-    title: "Commerce Intelligence Platform — Marketplace Analytics, End to End",
-    blurb:
-      "A full analytics stack on 99K Olist marketplace orders and 8K seller leads: a dbt + DuckDB star schema with 59 tests, cohort / RFM / CLV analysis, a delivery→review driver model (8+ days late = 19× the odds of a 1–2 star review), a checkout-time late-delivery risk model (AUC ≈ 0.74), seller-acquisition funnel economics, a forecast backtest and sized A/B tests — exported for Tableau and Power BI, with a live interactive dashboard.",
-    href: "https://github.com/thekushvyas/commerce-intelligence-platform",
-    demo: "https://thekushvyas.github.io/commerce-intelligence-platform/",
-    tags: ["dbt · DuckDB · SQL", "Python · ML", "Tableau · Power BI"],
-  },
-  {
     title: "Website Conversion Funnel & Customer Journey — GA4",
     blurb:
-      "Funnel and journey analysis of 356K sessions in Google's GA4 sample e-commerce data (BigQuery): an 80% drop-off from product view to cart, paid search converting 42% below referral, a +$37.7K/quarter sizing for a +10% view-to-cart fix and an A/B test plan (11.8K sessions per arm, 7.5% MDE).",
+      "Funnel and customer-journey analysis of 356,626 real sessions from the Google Merchandise Store GA4 export in BigQuery: session conversion is 1.36%, the biggest leak is product view → add to cart (80% drop), paid search converts 42% below referral (p < 0.001), and 53% of buyers needed more than one visit (conversion climbs from 0.5% at one visit to 29% at 10+). Sized a +10% view-to-cart fix at +$37.7K a quarter, wrote the A/B test plan (11.8K sessions per arm, 7.5% MDE), flagged two data-quality gaps and shipped an interactive dashboard.",
     href: "https://github.com/thekushvyas/ga4-website-funnel-customer-journey",
-    tags: ["BigQuery SQL", "GA4", "A/B Test Design"],
+    tags: ["BigQuery SQL", "GA4 · Funnels", "A/B Test Design"],
   },
   {
     title: "Geo Incrementality Test — Synthetic Control",
     blurb:
-      "Designed and read a 3-market geo holdout for paid social with synthetic control and placebo tests: +8.2% incremental conversions (95% CI 7.3%–9.1%) and an iROAS of 4.9, on simulated market data.",
+      "Designed a power-based 3-market, 21-day geo holdout for paid social (MDE 1.7%) and read it with synthetic control and placebo tests: +8.2% incremental conversions (95% CI 7.3%–9.1%, placebo p = 0.026), ~3,590 incremental conversions, ~$222K revenue and an iROAS of 4.9. Validated the method over 200 simulated runs (bias +0.24 pp, all within 2 pp) on a 40-market panel with a planted lift.",
     href: "https://github.com/thekushvyas/geo-incrementality-test",
     tags: ["Python", "Causal Inference", "Marketing Measurement"],
   },
   {
     title: "Publisher Monetization Model — 19.1M Ad Impressions",
     blurb:
-      "Fixed-effects model on real programmatic auction data across 130 ad units: +10 pp viewability lifts eCPM 14.5%, sizing a +9.5% revenue upside from fixing low-viewability placements.",
+      "Modeled 19.1M real programmatic ad impressions ($39.6K revenue) across 10 sites, 130 ad units and 23 advertisers with a weighted fixed-effects regression: +10 pp viewability lifts eCPM 14.5% (95% CI 8%–21%). Sized a +9.5% (~$3,760/month) upside from 249 weak placements, with 10 units holding 55% of it; tested a price floor (cuts 10.8% of impressions for 1% of revenue) and flagged revenue concentration (one advertiser = 73%).",
     href: "https://github.com/thekushvyas/publisher-monetization-model",
     tags: ["Python · statsmodels", "Ad Tech", "Revenue"],
+  },
+  {
+    title: "Commerce Intelligence Platform — Marketplace Analytics, End to End",
+    blurb:
+      "A full analytics stack on 99K Olist marketplace orders and 8K seller leads: a dbt + DuckDB star schema with 59 tests, cohort / RFM / CLV analysis, a delivery→review driver model (8+ days late = 19× the odds of a 1–2 star review), a checkout-time late-delivery risk model (AUC ≈ 0.74), seller-acquisition funnel economics, a forecast backtest and sized A/B tests — exported for Tableau and Power BI, with a live interactive dashboard.",
+    href: "https://github.com/thekushvyas/commerce-intelligence-platform",
+    demo: "https://thekushvyas.github.io/commerce-intelligence-platform/",
+    tags: ["dbt · DuckDB · SQL", "Python · ML", "Tableau · Power BI"],
   },
   {
     title: "Marketing Mix Modeling — Where Should the Next Ad Dollar Go?",
