@@ -190,11 +190,11 @@ export const PROJECTS: {
     tags: ["BigQuery SQL", "Process Analysis", "Python · ML"],
   },
   {
-    title: "QuestDropp — A Live Car-Buying Advisor for 187 Cars",
+    title: "QuestDropp — A Live Car-Buying Advisor for 640 Cars",
     blurb:
-      "A live website I designed and built end to end, out of a lifelong love of cars: a chat guide that turns \"two kids, I make 70k\" into a top-3 shortlist with fair prices and payments; a one-line Buy / Catch / Skip verdict on 187 cars from 28 brands; reliability calibrated against Consumer Reports' December 2026 survey; out-the-door and true-monthly-cost math against your income; a dealer-quote junk-fee checker; and a market analytics page with OLS regression on resale value, a Pareto value frontier and 5-year cost of ownership by segment.",
+      "A live product I designed, built and keep improving, out of a lifelong love of cars. A chat-first Guide turns \"3 kids, a dog, around 45k\" or \"Porsche 911 on 40k a year\" into an honest shortlist with fair prices, real used years and monthly payments; a three-tap Find-my-car picker updates photo cards live. It covers 640 new, used and 2027 cars from 67 brands, each with a Buy / Catch / Skip verdict that recalculates as you change income or down payment, live NHTSA recalls, out-the-door cost math, a dealer-quote junk-fee checker and a market analytics page (OLS on resale value, Pareto value frontier). I QA'd it with 100+ scripted chat scenarios, a fairness check (identity details never change results) and a brand-bias sweep across 162 searches.",
     live: "https://www.questdropp.com",
-    tags: ["Product Analytics", "Regression · Pareto", "JavaScript · Vercel"],
+    tags: ["Product Analytics", "Conversational UX · QA", "JavaScript · Vercel"],
   },
   {
     title: "Website Conversion Funnel & Customer Journey — GA4",

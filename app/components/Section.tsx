@@ -10,11 +10,13 @@ export default function Section({
   title,
   intro,
   children,
+  wide = false,
 }: {
   label: string;
   title?: string;
   intro?: string;
   children: React.ReactNode;
+  wide?: boolean;
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   useReveal(wrapRef);
@@ -67,7 +69,7 @@ export default function Section({
       </section>
 
       <section className="pb-20 md:pb-28">
-        <div className="mx-auto w-full max-w-page px-5">{children}</div>
+        <div className={["mx-auto w-full px-5", wide ? "max-w-[1360px]" : "max-w-page"].join(" ")}>{children}</div>
       </section>
     </div>
   );
