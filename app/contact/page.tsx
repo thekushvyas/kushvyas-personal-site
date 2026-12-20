@@ -8,7 +8,7 @@ export default function ContactPage() {
     <Section
       label="Contact"
       title="Let’s talk"
-      intro="I’m open to internships, research and collaborations. The fastest way to reach me is email."
+      intro="I’m open to full-time marketing, data and business analyst roles from early 2027, plus research and collaborations. The fastest way to reach me is email."
     >
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
         <div
@@ -19,7 +19,7 @@ export default function ContactPage() {
           <div className="relative">
             <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-white/50">Email</p>
             <p
-              className="mt-4 break-all font-light tracking-[-0.03em]"
+              className="mt-4 break-all font-medium tracking-[-0.035em]"
               style={{ fontSize: "clamp(28px, 5vw, 56px)" }}
             >
               {PROFILE.email}
@@ -38,7 +38,7 @@ export default function ContactPage() {
           href={PROFILE.linkedin}
           target="_blank"
           rel="noreferrer"
-          className="group card p-8 transition-all duration-500 hover:-translate-y-0.5 hover:border-black/20 md:p-10"
+          className="group card card-hover p-8 md:p-10"
         >
           <p className="text-[14px] font-semibold text-mute">LinkedIn</p>
           <p className="mt-3 text-[26px] font-medium tracking-[-0.02em] text-ink">
@@ -52,7 +52,7 @@ export default function ContactPage() {
           href={PROFILE.github}
           target="_blank"
           rel="noreferrer"
-          className="group card p-8 transition-all duration-500 hover:-translate-y-0.5 hover:border-black/20 md:p-10"
+          className="group card card-hover p-8 md:p-10"
         >
           <p className="text-[14px] font-semibold text-mute">GitHub</p>
           <p className="mt-3 text-[26px] font-medium tracking-[-0.02em] text-ink">

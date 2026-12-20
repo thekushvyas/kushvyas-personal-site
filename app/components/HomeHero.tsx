@@ -4,13 +4,13 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { PROFILE } from "../data";
+import { PROFILE, NOW } from "../data";
 import { useReveal } from "./useReveal";
 
 const STATS = [
   { label: "Outreach pipeline", value: 7000, suffix: "+", text: "leads a week, from a tool I built at Octos — 80% less manual work.", accent: true },
   { label: "Churn model", prefix: "$", value: 90, suffix: "K", text: "revenue protected by flagging at-risk accounts (75% accuracy)." },
-  { label: "Data Decoders", value: 200, suffix: "+", text: "students mentored in the analytics community I founded." },
+  { label: "Process & SLA analysis", value: 2.4, suffix: "M", text: "real NYC 311 cases analyzed in BigQuery, with an SLA-risk model at AUC 0.82." },
   { label: "Research", value: 3, suffix: "", text: "published papers on consumer analytics and data." },
 ];
 
@@ -84,44 +84,46 @@ export default function HomeHero() {
         <div className="glow glow-pink right-[4%] top-[8%] h-[420px] w-[520px]" />
               </div>
 
-      <div ref={textRef} className="mx-auto w-full max-w-page px-5 pt-20 text-center md:pt-28">
+      <div ref={textRef} className="mx-auto w-full max-w-page px-5 pt-16 text-center md:pt-24">
         <p
           data-hero
-          className="flex items-center justify-center gap-3 text-[12px] font-medium uppercase tracking-[0.22em] text-mute"
+          className="inline-flex items-center gap-2.5 rounded-full border border-black/[0.08] bg-white/80 px-4 py-1.5 text-[13px] text-ink/80 shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
         >
-          <span className="h-px w-8 bg-ink/30" />
-          {PROFILE.headline}
-          <span className="h-px w-8 bg-ink/30" />
+          <span className="live-dot" aria-hidden />
+          {NOW.status}
         </p>
         <h1
           data-hero
-          className="mt-6 font-medium leading-[1.02] tracking-[-0.04em] text-ink"
-          style={{ fontSize: "clamp(56px, 10vw, 116px)" }}
+          className="mt-7 font-semibold leading-[0.98] tracking-[-0.045em] text-ink"
+          style={{ fontSize: "clamp(56px, 10vw, 120px)" }}
         >
-          Kush Vyas.
+          Kush Vyas
         </h1>
         <p
           data-hero
-          className="mt-3 font-light italic leading-[1.1] tracking-[-0.02em]"
-          style={{ fontSize: "clamp(24px, 3.4vw, 40px)" }}
+          className="serif mt-2 leading-[1.1]"
+          style={{ fontSize: "clamp(30px, 4.2vw, 52px)" }}
         >
           <span className="text-gradient">Data, translated into decisions.</span>
         </p>
         <p
           data-hero
-          className="mx-auto mt-6 max-w-2xl text-[17px] leading-[1.6] text-mute md:text-[19px]"
+          className="mx-auto mt-6 max-w-2xl text-[17px] leading-[1.6] text-mute md:text-[18px]"
         >
-          {PROFILE.subhead}
+          {PROFILE.headline}. {PROFILE.subhead}
         </p>
-        <div data-hero className="mt-8 flex items-center justify-center gap-6">
+        <div data-hero className="mt-9 flex flex-wrap items-center justify-center gap-3">
           <Link
-            href="/experience"
-            className="rounded-full bg-ink px-6 py-3 text-[15px] text-white transition-colors hover:bg-black"
+            href="/projects"
+            className="rounded-full bg-ink px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-black"
           >
             See my work
           </Link>
-          <Link href="/contact" className="text-[15px] text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
-            Get in touch ›
+          <Link
+            href="/contact"
+            className="rounded-full border border-black/[0.12] bg-white/70 px-6 py-3 text-[15px] font-medium text-ink transition-colors hover:border-black/30"
+          >
+            Get in touch
           </Link>
         </div>
       </div>
@@ -146,7 +148,7 @@ export default function HomeHero() {
           <div data-item className="card flex items-center gap-5 px-6 py-4">
             <img src="/lego.png" alt="Kush as a LEGO minifigure" className="h-20 w-auto" />
             <p className="text-[18px] font-medium leading-[1.25] tracking-tight text-ink">
-              Also available in <span className="text-gradient">LEGO.</span>
+              Also available in <span className="serif text-[22px] text-gradient">LEGO.</span>
             </p>
           </div>
         </div>
@@ -156,17 +158,21 @@ export default function HomeHero() {
             <div
               key={st.label}
               data-item
-              className="card flex flex-1 items-center gap-6 px-7 py-6 md:px-8"
+              className="card card-hover flex flex-1 items-center gap-6 px-7 py-6 md:px-8"
             >
               <p
                 className={[
-                  "w-[42%] shrink-0 font-light leading-none tracking-[-0.04em]",
+                  "w-[42%] shrink-0 font-medium leading-none tracking-[-0.045em]",
                   st.accent ? "text-apple" : "text-ink",
                 ].join(" ")}
                 style={{ fontSize: "clamp(40px, 5vw, 60px)" }}
               >
                 {st.prefix}
-                <span data-count={st.value}>{st.value.toLocaleString()}</span>
+                {Number.isInteger(st.value) ? (
+                  <span data-count={st.value}>{st.value.toLocaleString()}</span>
+                ) : (
+                  <span>{st.value}</span>
+                )}
                 {st.suffix}
               </p>
               <div className="min-w-0">

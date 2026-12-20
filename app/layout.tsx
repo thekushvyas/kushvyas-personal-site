@@ -1,15 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Inter, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { PROFILE, NAV } from "./data";
 import Nav from "./components/Nav";
 import SmoothScroll from "./components/SmoothScroll";
 import BostonBackdrop from "./components/BostonBackdrop";
 
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const instrument = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Kush Vyas — MSBA @ Boston University",
+  title: "Kush Vyas — Marketing, Data & Business Analyst",
   description:
-    "Kush Vyas — Research-driven business analyst. MSBA candidate at Boston University. SQL, Python, Power BI, finance and supply chain analytics.",
+    "Kush Vyas — marketing, data and business analyst. M.S. in Business Analytics at Boston University (Jan 2027). SQL (BigQuery), Python, Power BI, Tableau, experimentation and attribution. Builder of QuestDropp.",
 };
 
 export default function RootLayout({
@@ -18,19 +28,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${instrument.variable}`}>
       <body className="font-sans antialiased">
         <SmoothScroll />
         <BostonBackdrop />
 
         {/* Apple-style frosted global nav */}
-        <header className="sticky top-0 z-50 border-b border-black/[0.06] bg-[#fbfbf9]/80 backdrop-blur-xl backdrop-saturate-150">
-          <div className="mx-auto flex h-12 w-full max-w-page items-center justify-between gap-6 px-5">
+        <header className="sticky top-0 z-50 border-b border-black/[0.06] bg-[#f8f7f4]/75 backdrop-blur-xl backdrop-saturate-150">
+          <div className="mx-auto flex h-14 w-full max-w-page items-center justify-between gap-6 px-5">
             <Link
               href="/"
-              className="shrink-0 text-[15px] font-semibold tracking-tight text-ink"
+              className="flex shrink-0 items-center gap-2.5 text-[15px] font-semibold tracking-tight text-ink"
             >
-              Kush Vyas
+              <span className="grid h-7 w-7 place-items-center rounded-full bg-ink text-[11px] font-semibold tracking-normal text-white">
+                KV
+              </span>
+              <span className="hidden sm:inline">Kush Vyas</span>
             </Link>
             <Nav />
           </div>
@@ -38,7 +51,7 @@ export default function RootLayout({
 
         <main className="relative z-[1]">{children}</main>
 
-        <footer className="relative z-[1] border-t border-black/[0.06] bg-[#fbfbf9]/90">
+        <footer className="relative z-[1] border-t border-black/[0.06] bg-[#f8f7f4]/90">
           <div className="mx-auto w-full max-w-page px-5 py-8 text-[12px] leading-5 text-mute">
             <nav className="flex flex-wrap gap-x-6 gap-y-2 border-b border-hairline pb-4">
               {NAV.map((n) => (

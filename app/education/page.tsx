@@ -23,7 +23,7 @@ export default function EducationPage() {
             <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-mute">{ed.period}</p>
             <h2
               className={[
-                "mt-3 font-medium leading-[1.1] tracking-[-0.025em] text-ink",
+                "mt-3 font-semibold leading-[1.1] tracking-[-0.03em] text-ink",
                 i === 0 ? "text-[32px] md:text-[48px]" : "text-[24px] md:text-[28px]",
               ].join(" ")}
             >
