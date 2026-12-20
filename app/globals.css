@@ -3,28 +3,29 @@
 @tailwind utilities;
 
 :root {
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
-    "Helvetica Neue", "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+  --font-serif: var(--font-instrument), "Iowan Old Style", Georgia, serif;
 }
 
 html {
-  background: #fbfbf9; /* warm paper white */
+  background: #f8f7f4; /* warm paper */
 }
 
 body {
-  background: transparent;
-  color: #1d1d1f;
+  background:
+    radial-gradient(1200px 600px at 50% -200px, rgba(47, 85, 200, 0.07), transparent 70%),
+    transparent;
+  color: #16171a;
+  letter-spacing: -0.011em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-}
-
-body {
-  letter-spacing: -0.01em;
+  font-feature-settings: "ss01", "cv11";
 }
 
 ::selection {
-  background: #0071e3;
+  background: #2f55c8;
   color: #ffffff;
 }
 
@@ -32,24 +33,92 @@ a {
   text-underline-offset: 3px;
 }
 
-/* single quiet accent (replaces the old gradient) */
+:focus-visible {
+  outline: 2px solid #2f55c8;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* the one accent */
 .text-gradient {
   color: #2f55c8;
 }
 
-/* colour glows retired in the minimalist pass */
+/* serif accent for taglines */
+.serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
 .glow {
   display: none;
 }
 
-/* hide scrollbar on the small-screen nav */
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
 
-
-/* minimalist card: white, hairline border, lets the skyline breathe behind */
+/* card: white, hairline border, soft shadow */
 .card {
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid rgba(29, 29, 31, 0.08);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(22, 23, 26, 0.07);
   border-radius: 20px;
+  box-shadow:
+    0 1px 2px rgba(22, 23, 26, 0.04),
+    0 12px 32px -20px rgba(22, 23, 26, 0.18);
+}
+
+.card-hover {
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s, border-color 0.5s;
+}
+.card-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(22, 23, 26, 0.16);
+  box-shadow:
+    0 1px 2px rgba(22, 23, 26, 0.04),
+    0 24px 48px -24px rgba(22, 23, 26, 0.28);
+}
+
+/* small uppercase label with a leading rule */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #6b6d73;
+}
+.eyebrow::before {
+  content: "";
+  height: 1px;
+  width: 2rem;
+  background: rgba(22, 23, 26, 0.3);
+}
+
+/* pulsing "available" dot */
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+.live-dot {
+  position: relative;
+  display: inline-block;
+  height: 8px;
+  width: 8px;
+  border-radius: 9999px;
+  background: #1f9d55;
+}
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #1f9d55;
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-dot::after { animation: none; }
 }

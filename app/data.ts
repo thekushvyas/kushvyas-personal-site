@@ -4,7 +4,7 @@
 
 export const PROFILE = {
   name: "Kush Vyas",
-  headline: "MSBA Candidate @ Boston University",
+  headline: "M.S. Business Analytics · Boston University",
   subhead:
     "Marketing, data & business analyst · SQL (BigQuery) · Python · Power BI · Tableau · Experimentation",
   location: "Boston, MA",
@@ -32,6 +32,45 @@ export const SKILLS = [
   "CRM Tools",
 ];
 
+// Toolkit, grouped for the home page.
+export const TOOLKIT: { group: string; items: string[] }[] = [
+  { group: "Languages & data", items: ["SQL", "BigQuery", "Python", "dbt", "DuckDB", "Excel"] },
+  { group: "BI & reporting", items: ["Power BI", "Tableau", "Dashboards", "KPI design"] },
+  {
+    group: "Methods",
+    items: [
+      "A/B & Incrementality Testing",
+      "Multi-Touch Attribution",
+      "Marketing Mix Modeling",
+      "Forecasting",
+      "Machine Learning",
+      "Process Analysis",
+    ],
+  },
+  { group: "Also", items: ["CRM Tools (HubSpot)", "Web Scraping", "Requirements & process maps"] },
+];
+
+// "Now" tiles on the home page. Keep these current.
+export const NOW = {
+  status: "Open to full-time analyst roles from early 2027",
+  study: {
+    label: "Studying",
+    title: "M.S. in Business Analytics",
+    detail: "Boston University, Questrom School of Business · graduating Jan 2027",
+  },
+  building: {
+    label: "Building",
+    title: "QuestDropp",
+    detail: "A live car-buying advisor: chat Guide, verdicts, lease math and market analytics.",
+    href: "https://www.questdropp.com",
+  },
+  recent: {
+    label: "Just wrapped",
+    title: "Marketing & Data Management Intern",
+    detail: "Global Futures Group · Sep – Dec 2026",
+  },
+};
+
 export const EXPERIENCE: {
   role: string;
   org: string;
@@ -40,7 +79,7 @@ export const EXPERIENCE: {
 }[] = [
   {
     role: "Marketing and Data Management Intern",
-    org: "Global Futures Group · New York, NY",
+    org: "Global Futures Group · Boston, MA",
     period: "Sep 2026 — Dec 2026",
     bullets: [
       "Merged and validated five lead lists into one de-duplicated 1,000+ account database in HubSpot, segmented by buyer group for targeting.",
@@ -56,7 +95,7 @@ export const EXPERIENCE: {
   },
   {
     role: "Summer Analyst Intern (Data & Business Analytics)",
-    org: "Octos Global Solutions · Anaheim, CA",
+    org: "Octos Global Solutions · Los Angeles, CA",
     period: "Jun 2026 — Aug 2026",
     bullets: [
       "Built an end-to-end lead generation and outreach automation tool from scratch, integrating the Apollo API with AI-drafted personalized outreach — generating 7,000+ leads/week and cutting manual outreach time by 80%.",
@@ -173,6 +212,10 @@ export const PROJECTS: {
   demo?: string;
   live?: string;
   tags: string[];
+  /** Flagship projects get a large card and headline numbers. */
+  featured?: boolean;
+  metrics?: { value: string; label: string }[];
+  category: "Marketing" | "Business & Process" | "Product" | "Data Engineering" | "Finance & Risk" | "Research";
 }[] = [
   {
     title: "Data-Driven Attribution & Customer Value — Google Merchandise Store",
@@ -180,6 +223,9 @@ export const PROJECTS: {
       "Rebuilt 714K real customer journeys from Google's Analytics 360 export in BigQuery and credited 10,022 purchases ($1.13M) with Markov-chain and Shapley models: last click misallocates ~$50K and 293 sales, half of revenue comes from multi-session journeys (5.7% vs 0.77% conversion), and Social brings 41% of new users but 0.2% of their 180-day value while Referral and Display users are worth ~$10 each.",
     href: "https://github.com/thekushvyas/marketing-attribution-channel-ltv",
     tags: ["BigQuery SQL", "Markov · Shapley", "Customer LTV"],
+    category: "Marketing",
+    featured: true,
+    metrics: [{ value: "714K", label: "customer journeys" }, { value: "$1.13M", label: "revenue credited" }, { value: "~$50K", label: "misallocated by last click" }],
   },
   {
     title: "Service-Request Process & SLA Analysis — 2.4M Real NYC 311 Cases",
@@ -188,6 +234,9 @@ export const PROJECTS: {
     href: "https://github.com/thekushvyas/service-request-process-sla-analysis",
     demo: "https://thekushvyas.github.io/service-request-process-sla-analysis/dashboard.html",
     tags: ["BigQuery SQL", "Process Analysis", "Python · ML"],
+    category: "Business & Process",
+    featured: true,
+    metrics: [{ value: "2.4M", label: "real 311 cases" }, { value: "0.82", label: "SLA-risk model AUC" }, { value: "96K–159K", label: "cases avoided a year" }],
   },
   {
     title: "QuestDropp — A Live Car-Buying Advisor for 700+ Cars",
@@ -195,6 +244,9 @@ export const PROJECTS: {
       "A live product I designed, built and keep improving, out of a lifelong love of cars. A chat-first Guide turns \"3 kids, a dog, around 45k\" or \"I make 70k and want to put all of it into something fun\" into an honest shortlist with fair prices, real used years and monthly payments; a three-tap Find-my-car picker updates photo cards live. It covers 700+ new, used and 2027 cars from 80+ brands, each with a Buy / Catch / Skip verdict that recalculates as you change income or down payment, live NHTSA recalls, out-the-door cost math, side-by-side Compare, a listing deal check (is this asking price fair?), a dealer-quote junk-fee checker and a market analytics page (multiple regression on resale value, log-scale Pareto value frontier, 5-year cost of ownership). Every car has a credited, free-licensed photo. I QA'd it with 100+ scripted chat scenarios, a fairness check (identity details never change results) and a brand-bias sweep across 162 searches.",
     live: "https://www.questdropp.com",
     tags: ["Product Analytics", "Conversational UX · QA", "JavaScript · Vercel"],
+    category: "Product",
+    featured: true,
+    metrics: [{ value: "700+", label: "new and used cars" }, { value: "80+", label: "brands" }, { value: "100+", label: "scripted QA scenarios" }],
   },
   {
     title: "Website Conversion Funnel & Customer Journey — GA4",
@@ -202,6 +254,7 @@ export const PROJECTS: {
       "Funnel and customer-journey analysis of 356,626 real sessions from the Google Merchandise Store GA4 export in BigQuery: session conversion is 1.36%, the biggest leak is product view → add to cart (80% drop), paid search converts 42% below referral (p < 0.001), and 53% of buyers needed more than one visit (conversion climbs from 0.5% at one visit to 29% at 10+). Sized a +10% view-to-cart fix at +$37.7K a quarter, wrote the A/B test plan (11.8K sessions per arm, 7.5% MDE), flagged two data-quality gaps and shipped an interactive dashboard.",
     href: "https://github.com/thekushvyas/ga4-website-funnel-customer-journey",
     tags: ["BigQuery SQL", "GA4 · Funnels", "A/B Test Design"],
+    category: "Marketing",
   },
   {
     title: "Geo Incrementality Test — Synthetic Control",
@@ -209,6 +262,7 @@ export const PROJECTS: {
       "Designed a power-based 3-market, 21-day geo holdout for paid social (MDE 1.7%) and read it with synthetic control and placebo tests: +8.2% incremental conversions (95% CI 7.3%–9.1%, placebo p = 0.026), ~3,590 incremental conversions, ~$222K revenue and an iROAS of 4.9. Validated the method over 200 simulated runs (bias +0.24 pp, all within 2 pp) on a 40-market panel with a planted lift.",
     href: "https://github.com/thekushvyas/geo-incrementality-test",
     tags: ["Python", "Causal Inference", "Marketing Measurement"],
+    category: "Marketing",
   },
   {
     title: "Publisher Monetization Model — 19.1M Ad Impressions",
@@ -216,6 +270,7 @@ export const PROJECTS: {
       "Modeled 19.1M real programmatic ad impressions ($39.6K revenue) across 10 sites, 130 ad units and 23 advertisers with a weighted fixed-effects regression: +10 pp viewability lifts eCPM 14.5% (95% CI 8%–21%). Sized a +9.5% (~$3,760/month) upside from 249 weak placements, with 10 units holding 55% of it; tested a price floor (cuts 10.8% of impressions for 1% of revenue) and flagged revenue concentration (one advertiser = 73%).",
     href: "https://github.com/thekushvyas/publisher-monetization-model",
     tags: ["Python · statsmodels", "Ad Tech", "Revenue"],
+    category: "Marketing",
   },
   {
     title: "Commerce Intelligence Platform — Marketplace Analytics, End to End",
@@ -224,6 +279,7 @@ export const PROJECTS: {
     href: "https://github.com/thekushvyas/commerce-intelligence-platform",
     demo: "https://thekushvyas.github.io/commerce-intelligence-platform/",
     tags: ["dbt · DuckDB · SQL", "Python · ML", "Tableau · Power BI"],
+    category: "Data Engineering",
   },
   {
     title: "Marketing Mix Modeling — Where Should the Next Ad Dollar Go?",
@@ -231,6 +287,7 @@ export const PROJECTS: {
       "Built a from-scratch MMM with adstock carry-over and Hill saturation across TV, Search, Social, Display and Email (2.4% holdout MAPE), then re-allocated the same budget with a constrained optimizer for +$460K/yr in modeled incremental sales — validated against ground truth.",
     href: "https://github.com/thekushvyas/marketing-mix-modeling",
     tags: ["Python", "Marketing Analytics", "Optimization"],
+    category: "Marketing",
   },
   {
     title: "Marketplace Commercial Analytics — Olist",
@@ -238,6 +295,7 @@ export const PROJECTS: {
       "Rebuilt a two-sided marketplace KPI layer in SQL (DuckDB) on ~99K orders: GMV +141% YoY, a 3.0% buyer repeat rate, top 10% of sellers = 67% of GMV, and late deliveries cutting review scores from 4.28 to 2.35 — condensed into a six-metric board view.",
     href: "https://github.com/thekushvyas/olist-marketplace-analytics",
     tags: ["SQL", "DuckDB", "Marketplace KPIs"],
+    category: "Business & Process",
   },
   {
     title: "Email Campaign Lift Test & Uplift Targeting",
@@ -245,6 +303,7 @@ export const PROJECTS: {
       "Measured a randomized email test on 64K customers: +7.7 pp visits and +$0.77 spend per customer (1.7× ROI), planned sample sizes for the next test, and built an uplift model whose top 30% captures ~50% of incremental visits.",
     href: "https://github.com/thekushvyas/email-campaign-lift-measurement",
     tags: ["A/B Testing", "Power Analysis", "Uplift Modeling"],
+    category: "Marketing",
   },
   {
     title: "Grocery Promo Post-Event Analysis & Price Audit",
@@ -252,6 +311,7 @@ export const PROJECTS: {
       "Analysed 2,709 weekly-mailer events on dunnhumby Complete Journey data: +213% unit lift, ~10% pull-forward, no measurable cannibalization, category elasticities from −0.9 to −1.8, a keep/change/drop scorecard and a private-label price-gap audit.",
     href: "https://github.com/thekushvyas/grocery-promo-pricing-analytics",
     tags: ["Python", "Pricing", "Promotions"],
+    category: "Business & Process",
   },
   {
     title: "Demand Forecasting & Inventory Policy",
@@ -259,6 +319,7 @@ export const PROJECTS: {
       "Backtested four weekly forecasting methods across the top 8 Olist categories (~26.5% WAPE), set safety stock and reorder points for a 95% service level, and showed that moving to 99% service needs 41% more stock.",
     href: "https://github.com/thekushvyas/demand-forecast-inventory-policy",
     tags: ["Forecasting", "Supply Chain", "Inventory"],
+    category: "Business & Process",
   },
   {
     title: "Retail Analytics Warehouse — dbt + DuckDB",
@@ -266,6 +327,7 @@ export const PROJECTS: {
       "Built a star-schema warehouse (staging → dimensions → facts → KPI and retention marts) on 1.47M grocery transactions with 24 automated dbt data tests — which caught products missing from the product master.",
     href: "https://github.com/thekushvyas/retail-analytics-warehouse-dbt",
     tags: ["dbt", "SQL", "Data Engineering"],
+    category: "Data Engineering",
   },
   {
     title: "Medicare Claims Data Onboarding",
@@ -273,6 +335,7 @@ export const PROJECTS: {
       "Onboarded CMS synthetic Medicare claims (857K claims): auto-generated data dictionary, validation checks and a client issue log that caught corrupted claim IDs, then a cost and utilization report (PMPM, admits per 1,000, 23% readmissions).",
     href: "https://github.com/thekushvyas/medicare-claims-data-onboarding",
     tags: ["Healthcare", "Data Quality", "SQL"],
+    category: "Data Engineering",
   },
   {
     title: "U.S. Hurricane Catastrophe Loss Model",
@@ -280,6 +343,7 @@ export const PROJECTS: {
       "Frequency–severity cat model on NOAA HURDAT2 landfalls (1900–2025) with an Emanuel damage curve and 100,000 simulated years: AAL, OEP/AEP curves and 1-in-100 / 1-in-250 PMLs for an illustrative $100B portfolio, plus sensitivity tests.",
     href: "https://github.com/thekushvyas/hurricane-cat-loss-model",
     tags: ["Monte Carlo", "Insurance", "Risk"],
+    category: "Finance & Risk",
   },
   {
     title: "Used-Car Pricing vs. CarMax & Carvana — Alt-Data Note",
@@ -287,6 +351,7 @@ export const PROJECTS: {
       "Research note combining the BLS used-car price index (FRED) with SEC XBRL filings: used prices still +29% vs 2019, and Carvana's quarterly revenue reaching ~102% of CarMax's at roughly twice the gross margin.",
     href: "https://github.com/thekushvyas/used-car-alt-data-research",
     tags: ["Equity Research", "Alt Data", "Python"],
+    category: "Finance & Risk",
   },
   {
     title: "Global Semiconductor Supply Chains — Trade Flows, Risks & Resilience",
@@ -294,6 +359,7 @@ export const PROJECTS: {
       "Mapped global trade flows, regional dependencies, and supply-chain vulnerabilities across economies, identifying key chokepoints and market–finance linkages shaping resilience.",
     href: "https://github.com/thekushvyas/Global-Semiconductor-Supply-Chains---Trade-Flows-Risks-and-Resilience",
     tags: ["Python", "Jupyter", "Supply Chain"],
+    category: "Research",
   },
   {
     title: "Beyond the Pitch — Quantifying Success in Modern Football",
@@ -301,6 +367,7 @@ export const PROJECTS: {
       "Uncovers the key drivers of football club success by analyzing how financial power, squad structure, and on-field discipline shape season-level performance, integrating multiple global datasets.",
     href: "https://github.com/thekushvyas/Beyond-the-Pitch---Quantifying-Success-in-Modern-Football",
     tags: ["Python", "Jupyter", "Sports Analytics"],
+    category: "Research",
   },
   {
     title: "Adaptive Trilemma Valuation Model (ATVM)",
@@ -308,6 +375,7 @@ export const PROJECTS: {
       "A valuation model exploring trade-offs across growth, risk, and return, with scenario analysis to support investment decisions.",
     href: "https://github.com/thekushvyas/Adaptive-Trilemma-Valuation-Model-ATVM-",
     tags: ["Python", "Jupyter", "Finance"],
+    category: "Finance & Risk",
   },
   {
     title: "Boston Airbnb Analysis",
@@ -315,6 +383,7 @@ export const PROJECTS: {
       "Exploratory analysis of Boston Airbnb listings — pricing patterns, neighborhood premiums, and host behavior.",
     href: "https://github.com/thekushvyas/Boston_Airbnb_Analyis",
     tags: ["Python", "Jupyter", "EDA"],
+    category: "Research",
   },
   {
     title: "Number Guessing Game",
@@ -322,6 +391,7 @@ export const PROJECTS: {
       "A small React app that challenges the user to guess a number — a quick interactive build.",
     href: "https://github.com/thekushvyas/Number-Guessing-Game",
     tags: ["React", "JavaScript"],
+    category: "Product",
   },
 ];
 

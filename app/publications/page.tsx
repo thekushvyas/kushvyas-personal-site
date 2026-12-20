@@ -18,12 +18,12 @@ export default function PublicationsPage() {
             className="grid grid-cols-1 gap-4 card p-8 md:grid-cols-[160px_1fr] md:gap-10 md:p-10"
           >
             {pub.year && (
-              <p className="text-[40px] font-light leading-none tracking-[-0.03em] md:text-[48px]">
+              <p className="serif text-[44px] leading-none md:text-[56px]">
                 <span className="text-gradient">{pub.year}</span>
               </p>
             )}
             <div>
-              <h2 className="text-[24px] font-medium leading-[1.2] tracking-[-0.02em] text-ink md:text-[28px]">
+              <h2 className="text-[22px] font-semibold leading-[1.2] tracking-[-0.025em] text-ink md:text-[26px]">
                 {pub.title}
               </h2>
               {pub.venue && <p className="mt-2 text-[17px] text-mute">{pub.venue}</p>}

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { PROFILE, SKILLS } from "../data";
+import { PROFILE, TOOLKIT } from "../data";
 import { useReveal } from "./useReveal";
 
 export default function AboutBody() {
@@ -18,9 +18,9 @@ export default function AboutBody() {
       // Apple-style: words fill in from light gray to ink as you scroll
       gsap.fromTo(
         "[data-word]",
-        { color: "#d2d2d7" },
+        { color: "#cfd0d4" },
         {
-          color: "#1d1d1f",
+          color: "#16171a",
           ease: "none",
           stagger: 0.05,
           scrollTrigger: {
@@ -39,12 +39,8 @@ export default function AboutBody() {
     <div ref={wrapRef}>
       <section className="py-24 md:py-36">
         <div className="mx-auto w-full max-w-page px-5">
-          <p
-            data-item
-            className="flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.2em] text-mute"
-          >
-            <span className="h-px w-8 bg-ink/30" />
-            02 — About
+          <p data-item className="eyebrow">
+            03 — About
           </p>
           <p
             data-about
@@ -60,18 +56,22 @@ export default function AboutBody() {
           </p>
 
           <div data-item className="mt-20">
-            <p className="flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.2em] text-mute">
-              <span className="h-px w-8 bg-ink/30" />
-              03 — Toolkit
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              {SKILLS.map((s) => (
-                <span
-                  key={s}
-                  className="rounded-full border border-black/[0.1] bg-white/70 px-4 py-2 text-[14px] text-ink md:text-[15px]"
-                >
-                  {s}
-                </span>
+            <p className="eyebrow">04 — Toolkit</p>
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {TOOLKIT.map((g) => (
+                <div key={g.group} className="card p-6">
+                  <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-mute">{g.group}</p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {g.items.map((s) => (
+                      <span
+                        key={s}
+                        className="rounded-full bg-ink/[0.045] px-3.5 py-1.5 text-[14px] text-ink"
+                      >
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               ))}
             </div>
           </div>
@@ -86,12 +86,12 @@ export default function AboutBody() {
         <div className="mx-auto w-full max-w-page px-5">
           <h2
             data-item
-            className="font-medium leading-[1.08] tracking-[-0.035em] text-ink"
+            className="font-semibold leading-[1.05] tracking-[-0.04em] text-ink"
             style={{ fontSize: "clamp(36px, 5.5vw, 64px)" }}
           >
             Let’s build something
             <br />
-            <span className="font-light italic text-gradient">worth measuring.</span>
+            <span className="serif text-gradient">worth measuring.</span>
           </h2>
           <div data-item className="mt-10 flex items-center justify-center gap-6">
             <Link

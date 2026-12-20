@@ -6,11 +6,12 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ["var(--font-sans)"],
+        serif: ["var(--font-serif)"],
         mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       colors: {
-        ink: "#1d1d1f", // primary text
-        mute: "#6e6e73", // secondary text
+        ink: "#16171a", // primary text
+        mute: "#6b6d73", // secondary text
         cloud: "#f5f5f7", // section background
         hairline: "#d2d2d7",
         apple: "#2f55c8", // quiet accent blue
