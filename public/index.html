@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kush Vyas</title>
+<meta name="claude:search" content="A personal portfolio website for a business analyst who builds with artificial intelligence. It reads like a quiet European luxury monograph: a dusk Boston scene with red brick rowhouses, the skyline and the Charles River, ivory paper, deep plum bands, classic serif type and film-toned photographs, with Polaroid photographs, results, about, toolkit, experience, projects, publications, education and contact. Also known as a resume site or personal homepage.">
+<meta name="description" content="Kush Vyas: analytics, strategy and applied artificial intelligence. Boston.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=Caveat:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<body>
+
+<header class="nav" id="nav">
+  <a class="mark" href="#/">Kush Vyas</a>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav class="links" id="links" aria-label="Pages">
+    <a href="#/" data-p="home">About</a>
+    <a href="#/experience" data-p="experience">Experience</a>
+    <a href="#/projects" data-p="projects">Projects</a>
+    <a href="#/publications" data-p="publications">Publications</a>
+    <a href="#/education" data-p="education">Education</a>
+    <a href="#/contact" data-p="contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero" data-page="home" aria-label="Introduction">
+  <svg class="scene" id="scene" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="hero-in">
+    <div class="hero-copy">
+      <p class="sc">MSBA Candidate @ Boston University</p>
+      <h1>Kush <em>Vyas.</em></h1>
+      <p class="lead">I find the money hiding in your data, then build the thing that goes and gets it.</p>
+      <p class="facts">Analyst, builder, founder. I run a live car-buying advisor that covers 1,000+ cars, built an outreach engine that finds 7,000+ leads a week, and protected $90K with a churn model. I founded a 200-student data community, published three papers and spoke on AI at the BU Data Symposium. Most people pick one lane. I run all of them at once.</p>
+      <div class="ctas">
+        <a class="btn" href="#/experience">See my work</a>
+        <a class="txt" href="#/contact">Get in touch ›</a>
+      </div>
+    </div>
+    <div class="polaroids" aria-label="Photographs of Kush Vyas">
+      <figure class="pol p2"><img src="img/p-crest.webp" alt="Kush Vyas holding an award certificate and a small gold statuette under the Boston University crest" width="800" height="1000"><figcaption>Boston University</figcaption></figure>
+      <figure class="pol p3"><img src="img/p-stage.webp" alt="Kush Vyas delivering a speech on AI modulation at the BU Data Symposium in 2025" width="804" height="1006"><figcaption>BU Data Symposium ’25</figcaption></figure>
+      <figure class="pol p4"><img src="img/p-barrocas.webp" alt="Kush Vyas with Mark Barrocas, CEO of SharkNinja, at an Insights at Questrom Live event" width="800" height="1000"><figcaption>With Mark Barrocas</figcaption></figure>
+      <figure class="pol p1"><img src="img/p-celebration.webp" alt="Kush Vyas in a blue suit holding his award certificate beside the Boston University mascot" width="900" height="900"><figcaption>Grad night with Rhett</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band green" data-page="home" aria-label="Results">
+  <div class="wrap"><ul class="nums stats" id="stats"></ul></div>
+</section>
+
+<section class="band" data-page="home" id="now">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="sc">01 — Now</p><h2>Currently.</h2></div>
+      <p><a class="txt" href="#/publications">Read my research ›</a></p>
+    </div>
+    <div class="now-grid">
+      <article class="now-tile">
+        <p class="sc">Now</p>
+        <p class="role">Open to full-time roles<br><span>in analytics, marketing and AI, from January 2027.</span></p>
+        <a class="btn light" href="#/experience">View timeline</a>
+      </article>
+      <article class="lego">
+        <img src="img/lego.webp" alt="Kush as a LEGO minifigure" width="180" height="332">
+        <p>Also available in <em>LEGO.</em></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band paper2" data-page="home" id="about">
+  <div class="wrap">
+    <p class="sc">02 — About</p>
+    <p class="about-text" id="aboutText"></p>
+    <p class="sc tk">03 — Toolkit</p>
+    <ul class="chips" id="skills"></ul>
+  </div>
+</section>
+
+<section class="band closing" data-page="home">
+  <div class="wrap center">
+    <h2>Let’s build something<br><em>worth measuring.</em></h2>
+    <div class="cbtns">
+      <a class="btn" href="#/contact">Contact me</a>
+      <a class="txt" href="#/projects">Explore projects ›</a>
+    </div>
+  </div>
+</section>
+
+<section class="band page-top" data-page="experience" id="experience">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="sc">Experience</p><h2>Where I’ve made an <em>impact.</em></h2></div>
+      <p>Analytics, marketing and community building — from automating outreach pipelines to founding a 200-student data community.</p>
+    </div>
+    <ol class="timeline" id="timeline"></ol>
+  </div>
+</section>
+
+<section class="band page-top" data-page="projects" id="projects-sec">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="sc">Projects</p><h2>Built to answer <em>real questions.</em></h2></div>
+      <p>Marketing, car buying, supply chains, sports, valuation and cities — explored with SQL, Python, data, and a lot of curiosity.</p>
+    </div>
+    <ul class="pgrid" id="projects"></ul>
+  </div>
+</section>
+
+<section class="band page-top" data-page="publications" id="publications">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="sc">Publications</p><h2>Research, <em>published.</em></h2></div>
+      <p>Peer-reviewed work on business analytics, consumer behaviour and the future of data management.</p>
+    </div>
+    <ul class="publist" id="pubs"></ul>
+  </div>
+</section>
+
+<section class="band page-top" data-page="education" id="education">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="sc">Education</p><h2>Always <em>learning.</em></h2></div>
+      <p>From commerce and science in Ahmedabad to business analytics in Pune and Boston.</p>
+    </div>
+    <ol class="timeline" id="edu"></ol>
+  </div>
+</section>
+
+<section class="band page-top contact" data-page="contact" id="contact">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="sc">Contact</p><h2>Let’s <em>talk.</em></h2></div>
+      <p>I’m open to internships, research and collaborations. The fastest way to reach me is email.</p>
+    </div>
+    <div class="ccards">
+      <a class="ccard dark" href="mailto:kushvyas@bu.edu"><span class="sc">Email</span><b>kushvyas@bu.edu</b></a>
+      <a class="ccard" href="https://www.linkedin.com/in/thekushvyas"><span class="sc">LinkedIn</span><b>View profile ›</b></a>
+      <a class="ccard" href="https://github.com/thekushvyas"><span class="sc">GitHub</span><b>View repositories ›</b></a>
+    </div>
+    <p class="sig" aria-hidden="true">Kush Vyas</p>
+  </div>
+
+</section>
+
+</main>
+<div class="footwrap">
+  <footer class="foot">
+    <nav class="fnav" aria-label="Footer">
+      <a href="#/">About</a><a href="#/experience">Experience</a><a href="#/projects">Projects</a><a href="#/publications">Publications</a><a href="#/education">Education</a><a href="#/contact">Contact</a><a href="mailto:kushvyas@bu.edu">Email</a><a href="https://www.linkedin.com/in/thekushvyas">LinkedIn</a><a href="https://github.com/thekushvyas">GitHub</a>
+    </nav>
+    <div class="frow"><span>Copyright © <span id="year">2026</span> Kush Vyas. All rights reserved.</span><span title="The summit of Mount Everest, 8,849 m">27.9881° N, 86.9250° E</span></div>
+  </footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
